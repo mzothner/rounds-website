@@ -388,6 +388,42 @@
         line-height: 1.65;
       }
 
+      /* ---- other opportunities (idea pills, no pricing) ---- */
+      .mk-extras {
+        margin-top: 28px;
+      }
+
+      .mk-extras-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 0 0 12px;
+      }
+
+      .mk-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .mk-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--white);
+        box-shadow: var(--shadow-sm);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
       .mk-fineprint {
         margin-top: 20px;
         font-size: 0.85rem;
@@ -999,6 +1035,17 @@
             </div>
           </div>
 
+          <div class="mk-extras" data-reveal>
+            <p class="mk-extras-label">Other ways to partner</p>
+            <ul class="mk-pills">
+              <li class="mk-pill" title="An intimate dinner for ~12 independent and DPC physicians at a great restaurant, underwritten by one or two sponsors">Sponsored physician dinners</li>
+              <li class="mk-pill">Clinical data labeling</li>
+              <li class="mk-pill">Webinars &amp; presentations</li>
+              <li class="mk-pill">Physician surveys &amp; market research</li>
+              <li class="mk-pill">Product feedback &amp; advisory</li>
+            </ul>
+          </div>
+
           <p class="mk-fineprint" data-reveal>
             Rates are starting points and vary with volume, bundling, and creative scope.
             Multi-placement packages and recurring partnerships are discounted.
@@ -1156,7 +1203,6 @@
             includes: [
               "Scripted + produced short-form video",
               "Cross-posted to TikTok, IG & Facebook",
-              "Usage rights for your own channels",
               "1M+ views generated in the past 90 days",
             ],
           },
