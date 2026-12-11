@@ -120,7 +120,6 @@ function installRoundsPayLeadForm() {
   payChatSection.innerHTML = `
     <div class="pay-lead-grid is-visible" data-reveal>
       <div class="pay-lead-copy">
-        <p class="eyebrow">Chat with us</p>
         <h2>See if your membership is HSA-ready.</h2>
         <p>
           Send a few details about your practice and what you are trying to
