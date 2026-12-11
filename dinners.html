@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Physician Dinners | The M.D.</title>
+    <meta
+      name="description"
+      content="Free dinners for 12 to 15 physicians in San Francisco, Los Angeles, and New York, with a short physician talk on AI and building tools in medicine. Request an invite."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="./Rounds_icon_circle.png" />
+    <meta property="og:title" content="Physician Dinners | The M.D." />
+    <meta property="og:description" content="Free dinners for 12 to 15 physicians in SF, LA, and NYC. Request an invite." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://roundsfi.com/dinners" />
+    <meta property="og:image" content="https://roundsfi.com/Rounds_blue_icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://roundsfi.com/dinners" />
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="posthog-key" content="phc_yRimWi8Q8XwRRLWvNxTEkvP4UYXdmTAt4PNAjL3VciVA" />
+    <meta name="posthog-host" content="https://us.i.posthog.com" />
+    <script src="./posthog-init.js"></script>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TDNW2ZRZ');</script>
+    <!-- End Google Tag Manager -->
+    <style>
+      .dn-hero {
+        padding: 72px 0 64px;
+      }
+
+      .dn-layout {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "intro form"
+          "details form";
+        column-gap: 64px;
+        align-items: start;
+      }
+
+      .dn-intro {
+        grid-area: intro;
+      }
+
+      .dn-intro h1 {
+        margin: 0;
+      }
+
+      .dn-details {
+        grid-area: details;
+        margin-top: 40px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .dn-detail {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+
+      .dn-detail-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .dn-detail-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .dn-detail h3 {
+        margin: 0 0 4px;
+        font-size: 1rem;
+      }
+
+      .dn-detail p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* ---- form card ---- */
+      .dn-card {
+        grid-area: form;
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        box-shadow: var(--shadow-lg);
+        scroll-margin-top: 96px;
+      }
+
+      .dn-card-head h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+
+      .dn-card-head p {
+        margin: 6px 0 24px;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+
+      .dn-form {
+        display: grid;
+        gap: 20px;
+      }
+
+      .dn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .dn-field {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .dn-label,
+      .dn-fieldset legend {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text);
+      }
+
+      .dn-optional {
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
+      .dn-form input[type="text"],
+      .dn-form input[type="email"],
+      .dn-form select,
+      .dn-form textarea {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--white);
+        color: var(--text);
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+
+      .dn-form select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 40px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23687385' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+      }
+
+      .dn-form select:invalid {
+        color: var(--text-muted);
+      }
+
+      .dn-form select option {
+        color: var(--text);
+      }
+
+      .dn-form textarea {
+        min-height: 88px;
+        padding: 12px 14px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .dn-form input::placeholder,
+      .dn-form textarea::placeholder {
+        color: var(--text-muted);
+      }
+
+      .dn-form input:focus,
+      .dn-form select:focus,
+      .dn-form textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      .dn-fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+      }
+
+      .dn-fieldset legend {
+        padding: 0;
+        margin-bottom: 8px;
+      }
+
+      .dn-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .dn-chip {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .dn-chip input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+      }
+
+      .dn-chip span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-pill);
+        background: var(--white);
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
+        user-select: none;
+      }
+
+      .dn-chip:hover span {
+        border-color: var(--text-muted);
+      }
+
+      .dn-chip input:checked + span {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .dn-chip input:checked + span::before {
+        content: "";
+        width: 10px;
+        height: 6px;
+        margin-top: -2px;
+        border-left: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+      }
+
+      .dn-chip input:focus-visible + span {
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+
+      .dn-chips-lg .dn-chip span {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 0.92rem;
+      }
+
+      .dn-other-city {
+        margin-top: 10px;
+      }
+
+      .dn-other-city[hidden] {
+        display: none;
+      }
+
+      .dn-check {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        cursor: pointer;
+      }
+
+      .dn-check input {
+        width: 18px;
+        height: 18px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+
+      .dn-check strong {
+        display: block;
+        font-size: 0.92rem;
+      }
+
+      .dn-check small {
+        display: block;
+        margin-top: 2px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .dn-hp {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      .dn-submit {
+        width: 100%;
+      }
+
+      .dn-submit[disabled] {
+        opacity: 0.7;
+        cursor: progress;
+      }
+
+      .dn-note {
+        margin: 0;
+        min-height: 1.2em;
+        font-size: 0.88rem;
+        color: #c0392b;
+        text-align: center;
+      }
+
+      .dn-note:empty {
+        display: none;
+      }
+
+      .dn-fine {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      .dn-field.has-error input,
+      .dn-field.has-error select {
+        border-color: #c0392b;
+      }
+
+      .dn-fieldset.has-error legend {
+        color: #c0392b;
+      }
+
+      /* ---- success state ---- */
+      .dn-success {
+        text-align: center;
+        padding: 24px 8px;
+      }
+
+      .dn-success[hidden] {
+        display: none;
+      }
+
+      .dn-success-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        margin-bottom: 16px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .dn-success-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .dn-success h2 {
+        margin: 0 0 8px;
+        font-size: 1.5rem;
+      }
+
+      .dn-success p {
+        margin: 0 auto;
+        max-width: 36ch;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      /* ---- faq + sponsor ---- */
+      .dn-faq-section {
+        padding-top: 32px;
+      }
+
+      .dn-faq-section .faq-list {
+        margin: 0 auto;
+      }
+
+      .dn-sponsor {
+        max-width: 720px;
+        margin: 40px auto 0;
+        padding: 24px 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .dn-sponsor h3 {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+      }
+
+      .dn-sponsor p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+      }
+
+      .dn-sponsor .button {
+        flex-shrink: 0;
+        min-height: 46px;
+      }
+
+      @media (max-width: 960px) {
+        .dn-hero {
+          padding: 48px 0 40px;
+        }
+
+        .dn-layout {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto;
+          grid-template-areas:
+            "intro"
+            "form"
+            "details";
+        }
+
+        .dn-card {
+          margin-top: 32px;
+        }
+
+        .dn-details {
+          margin-top: 48px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .dn-card {
+          padding: 24px 18px;
+          border-radius: var(--radius-md);
+        }
+
+        .dn-row {
+          grid-template-columns: 1fr;
+        }
+
+        .dn-sponsor {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TDNW2ZRZ"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Rounds home">Rounds</a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav">
+          <a href="./partner.html">Partner</a>
+          <a href="./debt-payoff.html">Debt Payoff <span class="beta-badge">Beta</span></a>
+          <a href="./side-gigs.html">Side Gigs</a>
+          <a href="https://rvutrackerapp.com" target="_blank" rel="noopener">RVU Tracker</a>
+          <a
+            class="nav-cta"
+            href="https://the-md.beehiiv.com"
+            target="_blank"
+            rel="noopener"
+            >Newsletter</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-shell">
+      <main>
+        <section class="hero dn-hero">
+          <div class="hero-bg" aria-hidden="true">
+            <div class="gradient-orb gradient-orb-1"></div>
+            <div class="gradient-orb gradient-orb-2"></div>
+            <div class="grid-texture"></div>
+          </div>
+
+          <div class="dn-layout">
+            <div class="dn-intro">
+              <p class="eyebrow">The M.D. Physician Dinners</p>
+              <h1>Free physician dinners in SF, LA, and New York.</h1>
+              <p class="hero-text">
+                We're hosting dinners for 12 to 15 physicians at good restaurants. A sponsor
+                pays for the meal and takes a few minutes to show what they're building, one
+                physician gives a short talk on AI or building tools in medicine, and then
+                everyone eats. Tell us which city works for you and we'll start where the most
+                physicians sign up.
+              </p>
+            </div>
+
+            <div class="dn-card" id="interest">
+              <div id="dn-form-wrap">
+                <div class="dn-card-head">
+                  <h2>Request an invite</h2>
+                  <p>Takes about a minute. We'll only email you about the dinners.</p>
+                </div>
+
+                <form class="dn-form" id="dn-form" novalidate>
+                  <div class="dn-row">
+                    <label class="dn-field">
+                      <span class="dn-label">Full name</span>
+                      <input type="text" name="name" autocomplete="name" placeholder="Dr. Jane Smith" required />
+                    </label>
+                    <label class="dn-field">
+                      <span class="dn-label">Email</span>
+                      <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+                    </label>
+                  </div>
+
+                  <div class="dn-row">
+                    <label class="dn-field">
+                      <span class="dn-label">Role</span>
+                      <select name="role" required>
+                        <option value="" disabled selected>Select one</option>
+                        <option>Attending physician</option>
+                        <option>Fellow</option>
+                        <option>Resident</option>
+                        <option>Medical student</option>
+                        <option>Other</option>
+                      </select>
+                    </label>
+                    <label class="dn-field">
+                      <span class="dn-label">Specialty</span>
+                      <input type="text" name="specialty" list="dn-specialties" placeholder="e.g. Internal medicine" required />
+                    </label>
+                  </div>
+                  <datalist id="dn-specialties">
+                    <option value="Anesthesiology"></option>
+                    <option value="Cardiology"></option>
+                    <option value="Dermatology"></option>
+                    <option value="Emergency medicine"></option>
+                    <option value="Family medicine"></option>
+                    <option value="Gastroenterology"></option>
+                    <option value="General surgery"></option>
+                    <option value="Hospital medicine"></option>
+                    <option value="Internal medicine"></option>
+                    <option value="Neurology"></option>
+                    <option value="OB/GYN"></option>
+                    <option value="Oncology"></option>
+                    <option value="Ophthalmology"></option>
+                    <option value="Orthopedic surgery"></option>
+                    <option value="Pediatrics"></option>
+                    <option value="Psychiatry"></option>
+                    <option value="Radiology"></option>
+                    <option value="Urology"></option>
+                  </datalist>
+
+                  <label class="dn-field">
+                    <span class="dn-label">Practice setting <span class="dn-optional">(optional)</span></span>
+                    <select name="practice_setting">
+                      <option value="" selected>Select one</option>
+                      <option>Academic medical center</option>
+                      <option>Hospital or health system</option>
+                      <option>Private practice (owner or partner)</option>
+                      <option>Private practice (employed)</option>
+                      <option>Other or not practicing clinically</option>
+                    </select>
+                  </label>
+
+                  <fieldset class="dn-fieldset" id="dn-cities">
+                    <legend>Which city could you make it to?</legend>
+                    <div class="dn-chips dn-chips-lg">
+                      <label class="dn-chip"><input type="checkbox" name="city" value="San Francisco Bay Area" /><span>San Francisco Bay Area</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="city" value="Los Angeles" /><span>Los Angeles</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="city" value="New York City" /><span>New York City</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="city" value="Other" id="dn-city-other" /><span>Somewhere else</span></label>
+                    </div>
+                    <input
+                      class="dn-other-city"
+                      type="text"
+                      name="other_city"
+                      id="dn-other-city-input"
+                      placeholder="Which city?"
+                      aria-label="Which city?"
+                      hidden
+                    />
+                  </fieldset>
+
+                  <fieldset class="dn-fieldset">
+                    <legend>Which nights usually work? <span class="dn-optional">(optional)</span></legend>
+                    <div class="dn-chips">
+                      <label class="dn-chip"><input type="checkbox" name="night" value="Weeknight (Mon-Thu)" /><span>Weeknights, Mon to Thu</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="night" value="Friday" /><span>Friday</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="night" value="Weekend" /><span>Weekend</span></label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="dn-fieldset">
+                    <legend>What would you want to hear about? <span class="dn-optional">(optional)</span></legend>
+                    <div class="dn-chips">
+                      <label class="dn-chip"><input type="checkbox" name="topic" value="AI in clinical practice" /><span>AI in clinical practice</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="topic" value="Building tools and startups" /><span>Building tools and startups</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="topic" value="Physician finance and investing" /><span>Physician finance and investing</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="topic" value="Running a practice" /><span>Running a practice</span></label>
+                      <label class="dn-chip"><input type="checkbox" name="topic" value="Non-clinical work and side income" /><span>Non-clinical work and side income</span></label>
+                    </div>
+                  </fieldset>
+
+                  <label class="dn-check">
+                    <input type="checkbox" name="speaker" value="Yes" />
+                    <span>
+                      <strong>I'd be up for giving the physician talk</strong>
+                      <small>A short talk at one of the dinners. Put your topic idea in the notes.</small>
+                    </span>
+                  </label>
+
+                  <label class="dn-field">
+                    <span class="dn-label">Anything else? <span class="dn-optional">(optional)</span></span>
+                    <textarea
+                      name="notes"
+                      maxlength="1000"
+                      placeholder="A talk you'd give, a restaurant you love, or a company you'd want at the table"
+                    ></textarea>
+                  </label>
+
+                  <div class="dn-hp" aria-hidden="true">
+                    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+                  </div>
+
+                  <p class="dn-note" id="dn-note" role="alert" aria-live="polite"></p>
+
+                  <button class="button button-primary dn-submit" type="submit">Request an invite</button>
+                  <p class="dn-fine">Free for physicians. Seats are limited, so we'll send invites by city.</p>
+                </form>
+              </div>
+
+              <div class="dn-success" id="dn-success" hidden tabindex="-1">
+                <span class="dn-success-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+                <h2>You're on the list.</h2>
+                <p id="dn-success-text">We'll email you once we pick the first city and date.</p>
+              </div>
+            </div>
+
+            <div class="dn-details">
+              <div class="dn-detail">
+                <span class="dn-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.3c2.3.1 3.9 1.7 4.3 4.2"/></svg>
+                </span>
+                <div>
+                  <h3>12 to 15 physicians</h3>
+                  <p>Small enough to hold one conversation across the table, with attendings, fellows, and residents from different specialties.</p>
+                </div>
+              </div>
+              <div class="dn-detail">
+                <span class="dn-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H4z"/><path d="M12 15v4M8 19h8"/></svg>
+                </span>
+                <div>
+                  <h3>One physician talk</h3>
+                  <p>A physician from the community talks about AI in healthcare, building tools, or a topic that comes out of this form.</p>
+                </div>
+              </div>
+              <div class="dn-detail">
+                <span class="dn-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M11 3v5M7 8h4M17 3c-1.7 1.2-2.5 3.4-2.5 6.5 0 1.4.9 2.5 2.5 2.5v9"/></svg>
+                </span>
+                <div>
+                  <h3>Free for physicians</h3>
+                  <p>One or two sponsors cover dinner and each gets a few minutes to present. You'll know who's sponsoring before you accept an invite.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section dn-faq-section">
+          <div class="section-heading section-heading-center" data-reveal>
+            <p class="eyebrow">Questions</p>
+            <h2>How the dinners work</h2>
+          </div>
+
+          <div class="faq-list">
+            <details data-reveal>
+              <summary>Who can come?</summary>
+              <p>
+                Physicians, including attendings, fellows, and residents. Each dinner seats 12 to 15
+                people, so we send invites by city and try to mix specialties at every table.
+              </p>
+            </details>
+            <details data-reveal>
+              <summary>Why is it free?</summary>
+              <p>
+                Sponsors pay for the meal, and in return each one gets a few minutes to present to
+                the group. We vet dinner sponsors the same way we vet newsletter sponsors, and we'll
+                name them in your invite.
+              </p>
+            </details>
+            <details data-reveal>
+              <summary>Will the meal be reported anywhere?</summary>
+              <p>
+                If a sponsor makes a drug or medical device, the federal Open Payments program may
+                require it to report the value of your meal under your name. We'll say so in the
+                invite whenever that applies, so you can decide before you RSVP.
+              </p>
+            </details>
+            <details data-reveal>
+              <summary>When is the first dinner?</summary>
+              <p>
+                We'll pick the city with the most interest, then email everyone who signed up there
+                with the date and restaurant.
+              </p>
+            </details>
+            <details data-reveal>
+              <summary>Can I give the talk?</summary>
+              <p>
+                Yes. Check the speaker box on the form and put your topic in the notes. We're
+                starting with AI in healthcare and building tools, and we're open to other ideas.
+              </p>
+            </details>
+          </div>
+
+          <div class="dn-sponsor" data-reveal>
+            <div>
+              <h3>Want to sponsor a dinner?</h3>
+              <p>Put your company in front of a table of physicians for an evening.</p>
+            </div>
+            <a class="button button-secondary button-arrow" href="./partner.html#book">Talk to us</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="footer-brand">Rounds</div>
+          <p class="footer-tagline">Financial tools for physicians.</p>
+          <p class="footer-attribution">
+            Made by the creators of
+            <a
+              href="https://the-md.beehiiv.com"
+              target="_blank"
+              rel="noopener"
+              >The M.D.</a
+            >
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <span class="footer-col-title">Products</span>
+            <a href="./debt-payoff.html">Debt Payoff</a>
+            <a href="./side-gigs.html">Side Gigs</a>
+            <a
+              href="https://rvutrackerapp.com"
+              target="_blank"
+              rel="noopener"
+              >RVU Tracker</a
+            >
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Resources</span>
+            <a href="./resources/index.html">Articles</a>
+            <a href="./partner.html">Partner</a>
+            <a href="./media-kit/">Media Kit</a>
+            <a
+              href="https://the-md.beehiiv.com"
+              target="_blank"
+              rel="noopener"
+              >The M.D. Newsletter</a
+            >
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>
+      (function physicianDinnerForm() {
+        // Google Apps Script web app for the "Doctor Dinner" tab.
+        // Deploy scripts/physician-dinner-apps-script.gs, then paste its /exec URL here.
+        const DINNER_SHEETS_URL = "";
+
+        const form = document.getElementById("dn-form");
+        const note = document.getElementById("dn-note");
+        const formWrap = document.getElementById("dn-form-wrap");
+        const success = document.getElementById("dn-success");
+        const successText = document.getElementById("dn-success-text");
+        const otherCity = document.getElementById("dn-city-other");
+        const otherCityInput = document.getElementById("dn-other-city-input");
+        const citySet = document.getElementById("dn-cities");
+        if (!form) return;
+
+        // Where the visitor came from: ?src=newsletter, ?src=tiktok, or utm_source=...
+        const params = new URLSearchParams(window.location.search);
+        let source = params.get("src") || params.get("utm_source") || "";
+        if (!source && document.referrer) {
+          try {
+            const refHost = new URL(document.referrer).hostname.replace(/^www\./, "");
+            if (refHost && refHost !== window.location.hostname.replace(/^www\./, "")) source = refHost;
+          } catch (err) {}
+        }
+        source = (source || "direct").slice(0, 100);
+
+        if (window.posthog) {
+          posthog.capture("dinner_interest_viewed", { source });
+        }
+
+        otherCity.addEventListener("change", () => {
+          otherCityInput.hidden = !otherCity.checked;
+          if (otherCity.checked) otherCityInput.focus();
+        });
+
+        function checkedValues(name) {
+          return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+        }
+
+        function clearErrors() {
+          note.textContent = "";
+          form.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+        }
+
+        function fail(message, el) {
+          note.textContent = message;
+          if (el) {
+            (el.closest(".dn-field") || el.closest(".dn-fieldset") || el).classList.add("has-error");
+            el.focus({ preventScroll: false });
+          }
+          return false;
+        }
+
+        function validate() {
+          const name = form.elements.name;
+          const email = form.elements.email;
+          const role = form.elements.role;
+          const specialty = form.elements.specialty;
+          if (!name.value.trim()) return fail("Please add your name.", name);
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) return fail("Please enter a valid email.", email);
+          if (!role.value) return fail("Please select your role.", role);
+          if (!specialty.value.trim()) return fail("Please add your specialty.", specialty);
+          if (!checkedValues("city").length) {
+            citySet.classList.add("has-error");
+            return fail("Pick at least one city.", citySet.querySelector("input"));
+          }
+          if (otherCity.checked && !otherCityInput.value.trim()) {
+            return fail("Which city should we consider?", otherCityInput);
+          }
+          return true;
+        }
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          clearErrors();
+          if (!validate()) return;
+
+          const cities = checkedValues("city").map((city) =>
+            city === "Other" ? `Other: ${otherCityInput.value.trim()}` : city
+          );
+          const data = {
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            role: form.elements.role.value,
+            specialty: form.elements.specialty.value.trim(),
+            practice_setting: form.elements.practice_setting.value,
+            location: cities.join(", "),
+            nights: checkedValues("night").join(", "),
+            topics: checkedValues("topic").join(", "),
+            speaker: form.elements.speaker.checked ? "Yes" : "",
+            notes: form.elements.notes.value.trim(),
+            source,
+            website: form.elements.website.value,
+          };
+
+          if (!DINNER_SHEETS_URL) {
+            note.textContent = "Sign-ups aren't open yet. Please check back soon.";
+            console.error("DINNER_SHEETS_URL is not set in dinners.html");
+            return;
+          }
+
+          const button = form.querySelector('button[type="submit"]');
+          const buttonText = button.textContent;
+          button.textContent = "Sending...";
+          button.disabled = true;
+
+          if (window.posthog) {
+            posthog.identify(data.email, { email: data.email, name: data.name });
+            posthog.capture("dinner_interest_submitted", {
+              source,
+              cities,
+              role: data.role,
+              specialty: data.specialty,
+              practice_setting: data.practice_setting || undefined,
+              speaker_interest: Boolean(data.speaker),
+            });
+          }
+
+          const body = new FormData();
+          Object.entries(data).forEach(([key, value]) => body.append(key, value));
+
+          fetch(DINNER_SHEETS_URL, { method: "POST", mode: "no-cors", body })
+            .then(() => {
+              successText.textContent = `We'll email ${data.email} once we pick the first city and date.`;
+              formWrap.hidden = true;
+              success.hidden = false;
+              success.focus();
+              document.getElementById("interest").scrollIntoView({ behavior: "smooth", block: "start" });
+            })
+            .catch((err) => {
+              note.textContent = "Something went wrong. Please try again.";
+              if (window.posthog && typeof posthog.captureException === "function") {
+                posthog.captureException(err);
+              }
+            })
+            .finally(() => {
+              button.textContent = buttonText;
+              button.disabled = false;
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>
