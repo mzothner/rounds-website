@@ -50,6 +50,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    // Errors land in the Apps Script project's Executions tab; the website can't see them.
     const sheet = getSheet_();
     const headers = ensureHeaders_(sheet);
     const byHeader = {};
@@ -62,6 +63,9 @@ function doPost(e) {
       return Object.prototype.hasOwnProperty.call(byHeader, key) ? byHeader[key] : '';
     });
     sheet.appendRow(row);
+  } catch (err) {
+    console.error('Doctor Dinner write failed: ' + (err && err.stack ? err.stack : err));
+    return json_({ ok: false, error: String(err && err.message ? err.message : err) });
   } finally {
     lock.releaseLock();
   }
@@ -89,7 +93,6 @@ function ensureHeaders_(sheet) {
   if (missing.length) {
     sheet.getRange(1, headers.length + 1, 1, missing.length).setValues([missing]);
     headers = headers.concat(missing);
-    sheet.setFrozenRows(1);
   }
   return headers;
 }
