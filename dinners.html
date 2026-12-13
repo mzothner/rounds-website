@@ -657,7 +657,7 @@
                   </label>
 
                   <div class="dn-hp" aria-hidden="true">
-                    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+                    <label>Leave this empty <input type="text" name="dn_trap" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" /></label>
                   </div>
 
                   <p class="dn-note" id="dn-note" role="alert" aria-live="polite"></p>
@@ -902,7 +902,7 @@
             speaker: form.elements.speaker.checked ? "Yes" : "",
             notes: form.elements.notes.value.trim(),
             source,
-            website: form.elements.website.value,
+            website: form.elements.dn_trap.value,
           };
 
           if (!DINNER_SHEETS_URL) {
@@ -916,23 +916,27 @@
           button.textContent = "Sending...";
           button.disabled = true;
 
-          if (window.posthog) {
-            posthog.identify(data.email, { email: data.email, name: data.name });
-            posthog.capture("dinner_interest_submitted", {
-              source,
-              cities,
-              role: data.role,
-              specialty: data.specialty,
-              practice_setting: data.practice_setting || undefined,
-              speaker_interest: Boolean(data.speaker),
-            });
-          }
-
           const body = new FormData();
           Object.entries(data).forEach(([key, value]) => body.append(key, value));
 
-          fetch(DINNER_SHEETS_URL, { method: "POST", mode: "no-cors", body })
-            .then(() => {
+          // The script replies {"ok":true} once the row is written; anything else is a failure.
+          fetch(DINNER_SHEETS_URL, { method: "POST", body })
+            .then((res) => res.json())
+            .then((result) => {
+              if (!result || result.ok !== true) {
+                throw new Error((result && result.error) || "save_failed");
+              }
+              if (window.posthog) {
+                posthog.identify(data.email, { email: data.email, name: data.name });
+                posthog.capture("dinner_interest_submitted", {
+                  source,
+                  cities,
+                  role: data.role,
+                  specialty: data.specialty,
+                  practice_setting: data.practice_setting || undefined,
+                  speaker_interest: Boolean(data.speaker),
+                });
+              }
               successText.textContent = `We'll email ${data.email} when your city has a date.`;
               formWrap.hidden = true;
               success.hidden = false;
@@ -940,9 +944,10 @@
               document.getElementById("interest").scrollIntoView({ behavior: "smooth", block: "start" });
             })
             .catch((err) => {
-              note.textContent = "Something went wrong. Please try again.";
-              if (window.posthog && typeof posthog.captureException === "function") {
-                posthog.captureException(err);
+              note.textContent =
+                "We couldn't save your request. Please try again, or turn off ad blockers for this page.";
+              if (window.posthog) {
+                posthog.capture("dinner_interest_failed", { source, error: String(err && err.message ? err.message : err) });
               }
             })
             .finally(() => {
