@@ -6,7 +6,7 @@
     <title>Rounds | Tools and community for physicians</title>
     <meta
       name="description"
-      content="Financial services, debt payoff tools, and side income opportunities built specifically for physicians. From the creators of The M.D."
+      content="Rounds is a free newsletter and a set of free and paid tools for physicians: RVU tracking, student loan payoff, side gigs and more. Formerly The M.D."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
     />
     <link rel="icon" type="image/png" href="./Rounds_icon_circle.png" />
     <meta property="og:title" content="Rounds | Tools and community for physicians" />
-    <meta property="og:description" content="Financial services, debt payoff tools, and side income opportunities built specifically for physicians." />
+    <meta property="og:description" content="A free newsletter and a set of free and paid tools for physicians: RVU tracking, student loan payoff, side gigs and more." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://roundsfi.com/Rounds_blue_icon.png" />
     <meta name="twitter:card" content="summary" />
@@ -60,17 +60,10 @@
         </button>
 
         <nav class="site-nav" id="site-nav">
-          <a href="./partner.html">Partner</a>
-          <a href="./debt-payoff.html">Debt Payoff <span class="beta-badge">Beta</span></a>
-          <a href="./side-gigs.html">Side Gigs</a>
-          <a href="https://rvutrackerapp.com" target="_blank" rel="noopener">RVU Tracker</a>
-          <a
-            class="nav-cta"
-            href="https://the-md.beehiiv.com"
-            target="_blank"
-            rel="noopener"
-            >The M.D. Newsletter</a
-          >
+          <a href="#newsletter">Newsletter</a>
+          <a href="#tools">Tools</a>
+          <a href="./media-kit/">Media Kit</a>
+          <a class="nav-cta" href="https://newsletter.roundsfi.com" target="_blank" rel="noopener">Subscribe free</a>
         </nav>
       </div>
     </header>
@@ -78,7 +71,7 @@
     <div class="page-shell">
       <main>
         <!-- HERO -->
-        <section class="hero">
+        <section class="hero hero--home">
           <div class="hero-bg" aria-hidden="true">
             <div class="gradient-orb gradient-orb-1"></div>
             <div class="gradient-orb gradient-orb-2"></div>
@@ -89,170 +82,258 @@
           <div class="hero-content hero-center" data-reveal>
             <h1>Your money should work as hard as you do.</h1>
             <p class="hero-text">
-              Physician tools like debt payoff, RVU tracking, side gigs and more.
+              A free newsletter and a set of tools for every part of the
+              physician journey.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary button-arrow" href="#products"
-                >Explore our tools</a
-              >
               <a
-                class="button button-secondary"
-                href="https://the-md.beehiiv.com"
+                class="button button-primary button-arrow"
+                href="https://newsletter.roundsfi.com"
                 target="_blank"
                 rel="noopener"
-                >Read The M.D. Newsletter</a
+                >Subscribe free</a
               >
+              <a class="button button-secondary" href="#tools">Explore tools</a>
             </div>
           </div>
         </section>
 
-        <!-- PRODUCT CARDS -->
-        <section class="section" id="products">
-          <div class="section-heading section-heading-center" data-reveal>
-            <h2>Multiple tools. One mission.</h2>
-            <p>
-              The financial toolkit built exclusively for physicians.
+        <!-- READ BY -->
+        <section class="logo-strip" aria-label="Read by physicians at">
+          <p class="logo-strip-label">Read by physicians at</p>
+          <div class="logo-strip-viewport">
+            <div class="logo-strip-track">
+              <img src="./images/logos/stanford-medicine.png" alt="Stanford Medicine" />
+              <img src="./images/logos/yale.png" alt="Yale" />
+              <img src="./images/logos/stryker.png" alt="Stryker" />
+              <img src="./images/logos/harvard-medical-school.png" alt="Harvard Medical School" />
+              <img src="./images/logos/duke.png" alt="Duke University School of Medicine" />
+              <img src="./images/logos/mass-general-brigham.png" alt="Mass General Brigham" />
+              <img src="./images/logos/acs.png" alt="American College of Surgeons" />
+              <img src="./images/logos/apa.png" alt="American Psychiatric Association" />
+              <img src="./images/logos/johnson-and-johnson.png" alt="Johnson &amp; Johnson" />
+              <img src="./images/logos/northwestern.png" alt="Northwestern Medicine" />
+              <img src="./images/logos/chop.png" alt="Children's Hospital of Philadelphia" />
+              <!-- Second copy keeps the loop seamless -->
+              <img src="./images/logos/stanford-medicine.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/yale.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/stryker.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/harvard-medical-school.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/duke.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/mass-general-brigham.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/acs.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/apa.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/johnson-and-johnson.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/northwestern.png" alt="" aria-hidden="true" />
+              <img src="./images/logos/chop.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="section home-split" id="newsletter">
+          <div class="home-split-copy" data-reveal>
+            <h2>The Rounds newsletter</h2>
+            <p class="home-lede">
+              Free for physicians. Personal finance, practice trends and more,
+              written for doctors at every stage of their career.
             </p>
-          </div>
-
-          <div class="products-grid">
-            <a class="product-card product-card--debt" href="./debt-payoff.html" data-reveal>
-              <div class="product-icon product-icon--debt">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <h3>Debt Payoff <span class="beta-badge">Beta</span></h3>
-              <p>
-                Smart tools to attack student loans. Auto-route extra payments,
-                protect PSLF eligibility, and watch your payoff timeline shrink.
-              </p>
-              <span class="product-link">
-                Sign up for free
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </a>
-
-            <a class="product-card product-card--gigs" href="./side-gigs.html" data-reveal>
-              <div class="product-icon product-icon--gigs">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              </div>
-              <h3>Side Gigs</h3>
-              <p>
-                Get matched with AI companies, health tech startups, and research
-                labs paying $125/hr+ for your clinical expertise.
-              </p>
-              <span class="product-link">
-                See opportunities
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </a>
-
-            <a class="product-card product-card--rvu" href="https://rvutrackerapp.com" target="_blank" rel="noopener" data-reveal>
-              <div class="product-icon product-icon--rvu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              </div>
-              <h3>RVU Tracker</h3>
-              <p>
-                Track your productivity and compensation in real time.
-                Download the #1 work RVU tracker on iOS, Android, and Web.
-              </p>
-              <span class="product-link">
-                Get RVU Tracker
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </a>
-          </div>
-
-          <div class="partner-callout" data-reveal>
-            <a class="product-card product-card--services" href="./partner.html">
-              <div class="product-icon product-icon--services">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <h3>Partner with us</h3>
-              <p>
-                Sponsor our newsletter, get a company deep dive, or let us
-                build your practice's AI operating system. For companies and practices.
-              </p>
-              <span class="product-link">
-                Work with us
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </a>
-          </div>
-        </section>
-
-        <!-- TRUST STRIP -->
-        <section class="trust-strip" data-reveal>
-          <div class="trust-item">
-            <strong>Physician-only</strong>
-            <span>Built exclusively for MDs and DOs</span>
-          </div>
-          <div class="trust-item">
-            <strong>Purpose-built</strong>
-            <span>Designed for the physician financial journey</span>
-          </div>
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section class="section" id="about">
-          <div class="about-grid">
-            <div class="about-copy" data-reveal>
-              <h2>Financial tools that actually understand your career.</h2>
-              <p>
-                Most financial products treat physicians like everyone else. But
-                your financial life is different &mdash; massive student debt,
-                delayed earning years, complex compensation, and unique loan
-                forgiveness options.
-              </p>
-              <p>
-                Rounds is from the team behind <a href="https://the-md.beehiiv.com" target="_blank" rel="noopener">The M.D.</a>, the newsletter trusted
-                by thousands of physicians for honest financial guidance. We're
-                building the tools that should have existed all along.
+            <ul class="topic-list" aria-label="Topics we cover">
+              <li>Personal finance</li>
+              <li>Practice trends</li>
+              <li>Student loans &amp; PSLF</li>
+              <li>Careers &amp; side income</li>
+              <li>AI in medicine</li>
+            </ul>
+            <div class="home-split-actions">
+              <a
+                class="button button-primary button-arrow"
+                href="https://newsletter.roundsfi.com"
+                target="_blank"
+                rel="noopener"
+                >Subscribe free</a
+              >
+              <p class="home-note">
+                Join thousands of physicians. Formerly The M.D.
               </p>
             </div>
+          </div>
 
-            <div class="about-products" data-reveal>
-              <a
-                class="about-product-card"
-                href="https://the-md.beehiiv.com"
-                target="_blank"
-                rel="noopener"
-              >
-                <div
-                  class="about-product-icon"
-                  style="background: var(--accent-soft); color: var(--accent)"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <div>
-                  <h3>The M.D. Newsletter</h3>
-                  <p>
-                    Get the playbook to wealth as a physician. Trusted by
-                    physicians across the U.S.
-                  </p>
-                </div>
-              </a>
+          <div class="issue-card" data-reveal>
+            <div class="issue-card-head">
+              <img src="./Rounds_icon_circle.png" alt="" />
+              <div>
+                <strong>Rounds</strong>
+                <span>Recent issues</span>
+              </div>
+            </div>
+            <ul class="issue-list">
+              <li>
+                <a href="https://newsletter.roundsfi.com/p/5-healthcare-predictions-for-2027" target="_blank" rel="noopener">
+                  <span class="issue-topic">Practice trends</span>
+                  <span class="issue-title">5 healthcare predictions for 2027</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://newsletter.roundsfi.com/p/back-to-basics-comparing-the-backdoor-roth-and-mega-backdoor-strategies" target="_blank" rel="noopener">
+                  <span class="issue-topic">Personal finance</span>
+                  <span class="issue-title">Comparing the Backdoor Roth and Mega Backdoor strategies</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://newsletter.roundsfi.com/p/the-new-economics-of-physician-independence-part-i" target="_blank" rel="noopener">
+                  <span class="issue-topic">Practice trends</span>
+                  <span class="issue-title">The new economics of physician independence</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://newsletter.roundsfi.com/p/what-s-changing-with-student-loans-in-medicine" target="_blank" rel="noopener">
+                  <span class="issue-topic">Student loans</span>
+                  <span class="issue-title">What's changing with student loans in medicine?</span>
+                </a>
+              </li>
+            </ul>
+            <a class="product-link issue-card-more" href="https://newsletter.roundsfi.com" target="_blank" rel="noopener">
+              Read past issues
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </section>
 
-              <a
-                class="about-product-card"
-                href="https://rvutrackerapp.com"
-                target="_blank"
-                rel="noopener"
-              >
-                <div
-                  class="about-product-icon"
-                  style="background: var(--green-soft); color: var(--green)"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                </div>
-                <div>
+        <!-- TOOLS -->
+        <section class="section" id="tools">
+          <div class="section-heading section-heading-center" data-reveal>
+            <h2>Tools for every part of the physician journey.</h2>
+            <p>Free and paid tools, from your first loan payment to your next RVU target.</p>
+          </div>
+
+          <div class="tool-grid">
+            <a class="tool-card" href="https://rvutrackerapp.com" target="_blank" rel="noopener" data-reveal>
+              <div class="tool-card-body">
+                <div class="tool-card-head">
                   <h3>RVU Tracker</h3>
-                  <p>
-                    Track your productivity and compensation in real time.
-                    Download the #1 work RVU tracker on iOS, Android, and Web.
-                  </p>
+                  <span class="tool-tag tool-tag--paid">Paid</span>
                 </div>
-              </a>
+                <p>
+                  The #1 app for tracking work RVUs on the go. Get insights on
+                  productivity, compensation and more. On iOS, Android and web.
+                </p>
+                <span class="product-link">
+                  Get the app
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </div>
+              <div class="tool-card-visual">
+                <img
+                  src="./images/rvu-tracker-phone.webp"
+                  alt="RVU Tracker app showing weekly and monthly work RVUs against goals"
+                  width="1100"
+                  height="1069"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+
+            <a class="tool-card" href="./debt-payoff.html" data-reveal>
+              <div class="tool-card-body">
+                <div class="tool-card-head">
+                  <h3>Debt Payoff</h3>
+                  <span class="tool-tag">Free beta</span>
+                </div>
+                <p>
+                  Understand your debt timeline, PSLF and how to pay loans off
+                  faster.
+                </p>
+                <span class="product-link">
+                  Get started free
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </div>
+              <div class="tool-card-visual">
+                <img
+                  src="./images/debt-payoff-phone.webp"
+                  alt="Rounds Debt Payoff app showing next payoff, projected interest and debt-free date"
+                  width="1100"
+                  height="1153"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+
+            <a class="tool-card tool-card--wide" href="./side-gigs.html" data-reveal>
+              <div class="tool-card-body">
+                <div class="tool-card-head">
+                  <h3>Side Gigs</h3>
+                  <span class="tool-tag">Free</span>
+                </div>
+                <p>
+                  Get matched with AI companies, health tech startups and
+                  research labs paying $100/hr+ for your clinical expertise.
+                </p>
+                <span class="product-link">
+                  See opportunities
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </div>
+              <ul class="gig-list" aria-label="Example open roles">
+                <li>
+                  <div>
+                    <strong>Clinical AI Trainer</strong>
+                    <span>Handshake AI</span>
+                  </div>
+                  <b>$130&ndash;$170/hr</b>
+                </li>
+                <li>
+                  <div>
+                    <strong>Primary Care Physicians</strong>
+                    <span>Mercor</span>
+                  </div>
+                  <b>$100&ndash;$130/hr</b>
+                </li>
+                <li>
+                  <div>
+                    <strong>Clinical Advisor, Health Tech</strong>
+                    <span>Guidepoint</span>
+                  </div>
+                  <b>$250&ndash;$600/hr</b>
+                </li>
+              </ul>
+            </a>
+          </div>
+        </section>
+
+        <!-- MEDIA KIT -->
+        <section class="section" id="partners">
+          <div class="media-band" data-reveal>
+            <div class="media-band-copy">
+              <h2>Reach a verified physician audience.</h2>
+              <p>
+                Sponsor the newsletter, social video, in-app placements and
+                physician dinners. See our audience and rates in the media kit.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary button-arrow" href="./media-kit/">View media kit</a>
+                <a class="button button-ghost" href="./partner.html#book">Book a call</a>
+              </div>
             </div>
+            <dl class="media-band-stats">
+              <div>
+                <dt>Social audience</dt>
+                <dd>60k+</dd>
+              </div>
+              <div>
+                <dt>Newsletter open rate</dt>
+                <dd>61%</dd>
+              </div>
+              <div>
+                <dt>Video views / 90 days</dt>
+                <dd>1M+</dd>
+              </div>
+              <div>
+                <dt>Attending physicians</dt>
+                <dd>56%</dd>
+              </div>
+            </dl>
           </div>
         </section>
       </main>
@@ -263,39 +344,25 @@
         <div class="footer-left">
           <div class="footer-brand">Rounds</div>
           <p class="footer-tagline">Tools and community for physicians.</p>
-          <p class="footer-attribution">
-            Made by the creators of
-            <a
-              href="https://the-md.beehiiv.com"
-              target="_blank"
-              rel="noopener"
-              >The M.D.</a
-            >
-          </p>
+          <p class="footer-attribution">Formerly The M.D.</p>
         </div>
 
         <div class="footer-links">
           <div class="footer-col">
-            <span class="footer-col-title">Products</span>
-            <a href="./debt-payoff.html">Debt Payoff</a>
-            <a href="./side-gigs.html">Side Gigs</a>
-            <a
-              href="https://rvutrackerapp.com"
-              target="_blank"
-              rel="noopener"
-              >RVU Tracker</a
-            >
+            <span class="footer-col-title">Newsletter</span>
+            <a href="https://newsletter.roundsfi.com" target="_blank" rel="noopener">Subscribe</a>
+            <a href="./resources/index.html">Articles</a>
           </div>
           <div class="footer-col">
-            <span class="footer-col-title">Resources</span>
-            <a href="./resources/index.html">Articles</a>
+            <span class="footer-col-title">Tools</span>
+            <a href="https://rvutrackerapp.com" target="_blank" rel="noopener">RVU Tracker</a>
+            <a href="./debt-payoff.html">Debt Payoff</a>
+            <a href="./side-gigs.html">Side Gigs</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Company</span>
+            <a href="./media-kit/">Media Kit</a>
             <a href="./partner.html">Partner</a>
-            <a
-              href="https://the-md.beehiiv.com"
-              target="_blank"
-              rel="noopener"
-              >The M.D. Newsletter</a
-            >
             <a href="./privacy.html">Privacy Policy</a>
             <a href="./terms.html">Terms of Service</a>
           </div>

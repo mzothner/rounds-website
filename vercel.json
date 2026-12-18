@@ -2,6 +2,8 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/audience", "destination": "/media-kit#audience", "permanent": true },
-    { "source": "/audience/", "destination": "/media-kit#audience", "permanent": true }
+    { "source": "/audience/", "destination": "/media-kit#audience", "permanent": true },
+    { "source": "/newsletter", "destination": "https://newsletter.roundsfi.com", "permanent": false },
+    { "source": "/newsletter/", "destination": "https://newsletter.roundsfi.com", "permanent": false }
   ]
 }
