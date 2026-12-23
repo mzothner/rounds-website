@@ -19,6 +19,32 @@ navLinks.forEach((link) => {
   });
 });
 
+// Tools dropdown
+const navMenu = document.querySelector(".nav-menu");
+const navMenuToggle = document.querySelector(".nav-menu-toggle");
+
+if (navMenu && navMenuToggle) {
+  const setMenuOpen = (isOpen) => {
+    navMenu.classList.toggle("is-open", isOpen);
+    navMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  };
+
+  navMenuToggle.addEventListener("click", () => {
+    setMenuOpen(!navMenu.classList.contains("is-open"));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!navMenu.contains(event.target)) setMenuOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navMenu.classList.contains("is-open")) {
+      setMenuOpen(false);
+      navMenuToggle.focus();
+    }
+  });
+}
+
 // Scroll reveal
 const revealItems = document.querySelectorAll("[data-reveal]");
 

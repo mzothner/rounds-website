@@ -179,6 +179,113 @@ img {
   font-weight: 600;
 }
 
+/* Tools dropdown */
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.nav-menu-toggle svg {
+  transition: transform 0.15s;
+}
+
+.nav-menu-toggle:hover,
+.nav-menu-toggle:focus-visible,
+.nav-menu.is-open .nav-menu-toggle {
+  color: var(--text);
+}
+
+.nav-menu.is-open .nav-menu-toggle svg {
+  transform: rotate(180deg);
+}
+
+.nav-menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  display: none;
+  width: 340px;
+  padding-top: 12px;
+  transform: translateX(-50%);
+}
+
+.nav-menu.is-open .nav-menu-panel {
+  display: block;
+}
+
+.nav-menu-list {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.site-nav .nav-menu-list a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.site-nav .nav-menu-list a:hover,
+.site-nav .nav-menu-list a:focus-visible {
+  background: var(--surface);
+}
+
+.nav-menu-list strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nav-menu-list span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.site-nav .nav-menu-list a.nav-menu-all {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (hover: hover) and (min-width: 641px) {
+  .nav-menu:hover .nav-menu-panel,
+  .nav-menu:focus-within .nav-menu-panel {
+    display: block;
+  }
+
+  .nav-menu:hover .nav-menu-toggle svg {
+    transform: rotate(180deg);
+  }
+}
+
 .nav-cta {
   margin-left: 8px;
   padding: 8px 18px !important;
@@ -2250,6 +2357,41 @@ h3 {
   .nav-cta {
     text-align: center;
     margin-left: 0 !important;
+  }
+
+  /* Tools dropdown shows inline in the mobile menu */
+  .nav-menu-toggle {
+    width: 100%;
+    padding: 12px 14px 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: default;
+  }
+
+  .nav-menu-toggle svg {
+    display: none;
+  }
+
+  .nav-menu-panel {
+    position: static;
+    display: block;
+    width: auto;
+    padding-top: 0;
+    transform: none;
+  }
+
+  .nav-menu-list {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .site-nav .nav-menu-list a {
+    padding: 10px 14px;
   }
 
   .hero {
