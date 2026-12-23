@@ -145,10 +145,14 @@ img {
   color: var(--text);
 }
 
-.brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+.brand-wordmark {
+  display: block;
+  height: 21px;
+  width: auto;
+}
+
+.footer-brand .brand-wordmark {
+  height: 15px;
 }
 
 .site-nav {
@@ -1337,6 +1341,9 @@ h3 {
 }
 
 .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: "Aeonik", "Inter", -apple-system, sans-serif;
   font-weight: 700;
   font-size: 1.1rem;
@@ -3411,6 +3418,7 @@ h3 {
 }
 
 .issue-card {
+  overflow: hidden;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -3419,30 +3427,25 @@ h3 {
 }
 
 .issue-card-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 18px;
+  margin: -28px -28px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .issue-card-head img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-
-.issue-card-head strong {
   display: block;
-  font-family: "Aeonik", "Inter", -apple-system, sans-serif;
-  font-size: 1.05rem;
-  color: var(--text);
+  width: 100%;
+  height: auto;
 }
 
 .issue-card-head span {
   display: block;
-  font-size: 0.85rem;
+  padding: 14px 28px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-muted);
+  background: var(--white);
 }
 
 .issue-list {
@@ -3635,6 +3638,14 @@ h3 {
   color: var(--white);
 }
 
+.media-band-wordmark {
+  display: block;
+  height: 20px;
+  width: auto;
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
 .media-band h2 {
   font-size: clamp(1.8rem, 3vw, 2.5rem);
 }
@@ -3744,6 +3755,14 @@ h3 {
 
   .issue-card {
     padding: 22px;
+  }
+
+  .issue-card-head {
+    margin: -22px -22px 0;
+  }
+
+  .issue-card-head span {
+    padding: 12px 22px;
   }
 
   .logo-strip-track {
